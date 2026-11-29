@@ -1,0 +1,331 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  getCourses,
+  getContactPage,
+  buildWhatsAppLink,
+} from '../../lib/api.js';
+
+const [courses, contact] = await Promise.all([getCourses(), getContactPage()]);
+
+const initialQuery = Astro.url.searchParams.get('q') || '';
+const initialTrack = Astro.url.searchParams.get('track') || 'all';
+const initialLevel = Astro.url.searchParams.get('level') || 'all';
+---
+
+<Layout
+  title="Search Robotics & Python Courses for Kids | Robotics Lab Maadi"
+  description="Browse and search all 6 hands-on courses at Robotics Lab Maadi: 3 Robotics Levels (Bluetooth Car, Ultrasonic & Secret Lock, Robotic Arm) and 3 Python Coding Levels!"
+  ogTitle="3 Robotics Courses + 3 Python Courses | Robotics Lab Maadi"
+  ogDescription="Easy-to-search 12-session courses for kids & teens (Ages 7–18) in Maadi, Cairo."
+  ogUrl={Astro.url.href}
+>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Friendly Page Header + Instant Live Search -->
+      <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] p-6 sm:p-10 mb-10">
+        <div class="max-w-3xl">
+          <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display font-bold text-xs">
+            🎯 Easy Course Finder • Maadi Branch
+          </span>
+          <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-slate-900">
+            Find the Perfect Robotics or Python Course!
+          </h1>
+          <p class="mt-2 text-slate-600 font-semibold text-base">
+            Type anything below (like <strong>"Bluetooth Car"</strong>, <strong>"Python"</strong>, <strong>"Robotic Arm"</strong>, <strong>"LCD"</strong>, or <strong>"Age 8"</strong>) or tap the filter buttons!
+          </p>
+        </div>
+
+        <!-- Live Search Box -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-6 relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
+            <input
+              id="live-course-search"
+              type="search"
+              value={initialQuery}
+              placeholder="Type to search courses, kits, ages, or projects..."
+              class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 focus:border-sky-600 focus:bg-white text-slate-900 font-bold text-sm focus:outline-none"
+            />
+          </div>
+
+          <!-- Track Filter Buttons -->
+          <div class="lg:col-span-6 flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-track-btn="all"
+              class="track-filter-btn px-4 py-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 border-slate-900 bg-slate-900 text-white"
+            >
+              🌟 All Courses (6)
+            </button>
+            <button
+              type="button"
+              data-track-btn="robotics"
+              class="track-filter-btn px-4 py-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 border-sky-300 bg-sky-50 text-sky-800 hover:border-sky-500"
+            >
+              🤖 Robotics (3)
+            </button>
+            <button
+              type="button"
+              data-track-btn="python"
+              class="track-filter-btn px-4 py-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-500"
+            >
+              🐍 Python (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- Level Filter Row -->
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">Skill Level:</span>
+            {['all', 'Level 1', 'Level 2', 'Level 3'].map((lvl) => (
+              <button
+                type="button"
+                data-level-btn={lvl}
+                class:list={[
+                  'level-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all',
+                  lvl === 'all'
+                    ? 'bg-amber-300 text-slate-900 border-amber-400'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400',
+                ]}
+              >
+                {lvl === 'all' ? 'All Levels (1–3)' : lvl}
+              </button>
+            ))}
+          </div>
+
+          <div id="results-counter" class="text-xs font-display font-bold text-sky-700">
+            Showing all {courses.length} courses
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="empty-courses-state"
+        class="hidden rounded-3xl bg-white border-2 border-dashed border-sky-300 p-12 text-center space-y-4 mb-8"
+      >
+        <div class="text-4xl">🤖🔎</div>
+        <h2 class="font-display font-bold text-2xl text-slate-900">
+          No matching courses found!
+        </h2>
+        <p class="text-slate-600 text-sm">
+          Try clearing your search or choosing "All Courses (6)" to see every Robotics & Python level.
+        </p>
+        <button
+          id="reset-course-filters"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-sky-500 text-white font-display font-bold text-sm"
+        >
+          Show All 6 Courses
+        </button>
+      </div>
+
+      <!-- Courses Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="courses-grid">
+        {courses.map((course) => {
+          const isPython = course.track_category === 'python';
+          const searchableBlob = [
+            course.title,
+            course.subtitle,
+            course.level_badge,
+            course.age_group,
+            course.skill_level,
+            course.hardware_kit,
+            course.coding_environment,
+            course.short_summary,
+            ...(course.syllabus_modules || []).map(
+              (m) => `${m.title} ${m.hands_on_build} ${m.key_concepts}`
+            ),
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <article
+              data-track={course.track_category}
+              data-level={`${course.level_badge} ${course.skill_level}`}
+              data-search={searchableBlob}
+              class="searchable-course-card rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] overflow-hidden flex flex-col transition-all"
+            >
+              <div class="relative h-56 overflow-hidden bg-sky-100">
+                <img
+                  src={course.cover_image_url}
+                  alt={course.title}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                  <span
+                    class:list={[
+                      'px-3.5 py-1 rounded-full font-display font-bold text-xs text-white shadow',
+                      isPython ? 'bg-emerald-600' : 'bg-sky-600',
+                    ]}
+                  >
+                    {isPython ? '🐍 ' : '🤖 '}
+                    {course.level_badge}
+                  </span>
+                  <span class="px-3.5 py-1 rounded-full bg-amber-300 text-slate-900 font-display font-bold text-xs shadow">
+                    👦 {course.age_group}
+                  </span>
+                </div>
+                <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/95 text-slate-900 font-display font-bold text-xs border border-slate-300 shadow">
+                  🗓 {course.duration}
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                <div class="space-y-3">
+                  <div class="text-xs font-bold text-slate-500">
+                    {course.skill_level} • {course.session_format}
+                  </div>
+
+                  <h2 class="font-display font-bold text-2xl text-slate-900">
+                    <a href={`/courses/${course.slug}`} class="hover:text-sky-600">
+                      {course.title}
+                    </a>
+                  </h2>
+
+                  <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+                    {course.short_summary}
+                  </p>
+
+                  <!-- Hardware / Tools Box -->
+                  <div class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 text-xs">
+                    <span class="font-display font-bold text-sky-800">
+                      {isPython ? '💻 Tools & Libraries:' : '🧰 Hardware Kit:'}
+                    </span>{' '}
+                    <span class="text-slate-700 font-semibold">{course.hardware_kit}</span>
+                  </div>
+
+                  <!-- 12-Session Curriculum Preview -->
+                  {Array.isArray(course.syllabus_modules) && course.syllabus_modules.length > 0 && (
+                    <div class="pt-1">
+                      <div class="text-xs font-display font-bold text-slate-800 mb-2">
+                        📋 What Kids Build Across 12 Sessions:
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {course.syllabus_modules.slice(0, 6).map((mod) => (
+                          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <span class="font-display font-bold text-sky-700">{mod.week_label}:</span>{' '}
+                            <span class="text-slate-700 font-semibold">{mod.title}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href={`/courses/${course.slug}`}
+                    class:list={[
+                      'px-5 py-3 rounded-2xl font-display font-bold text-sm text-white border-2 border-slate-900 shadow-[0_3px_0_#0f172a] hover:-translate-y-0.5 transition-all',
+                      isPython ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-sky-500 hover:bg-sky-600',
+                    ]}
+                  >
+                    Open Full Curriculum →
+                  </a>
+                  <a
+                    href={buildWhatsAppLink(
+                      `Hello Robotics Lab Maadi! I'd like to enroll my child in "${course.title}" (${course.age_group}).`,
+                      contact.whatsapp_number
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-display font-bold text-xs transition-all"
+                  >
+                    💬 Book via WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{ initialQuery, initialTrack, initialLevel }}
+  >
+    let activeTrack = initialTrack || 'all';
+    let activeLevel = initialLevel || 'all';
+
+    const searchInput = document.getElementById('live-course-search');
+    const trackBtns = document.querySelectorAll('.track-filter-btn');
+    const levelBtns = document.querySelectorAll('.level-filter-btn');
+    const cards = document.querySelectorAll('.searchable-course-card');
+    const counter = document.getElementById('results-counter');
+    const emptyState = document.getElementById('empty-courses-state');
+    const resetBtn = document.getElementById('reset-course-filters');
+
+    function filterCourses() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      trackBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-track-btn') === activeTrack;
+        btn.classList.toggle('bg-slate-900', isMatch);
+        btn.classList.toggle('text-white', isMatch);
+      });
+
+      levelBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-level-btn') === activeLevel;
+        btn.classList.toggle('bg-amber-300', isMatch);
+        btn.classList.toggle('border-amber-400', isMatch);
+        btn.classList.toggle('bg-slate-50', !isMatch);
+      });
+
+      cards.forEach((card) => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        const cardLevel = card.getAttribute('data-level') || '';
+        const cardSearch = card.getAttribute('data-search') || '';
+
+        const matchTrack = activeTrack === 'all' || cardTrack === activeTrack;
+        const matchLevel =
+          activeLevel === 'all' ||
+          cardLevel.toLowerCase().includes(activeLevel.toLowerCase());
+        const matchQuery = !query || cardSearch.includes(query);
+
+        if (matchTrack && matchLevel && matchQuery) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (counter) {
+        counter.textContent = `Showing ${visibleCount} of ${cards.length} courses`;
+      }
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    searchInput?.addEventListener('input', filterCourses);
+    trackBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeTrack = btn.getAttribute('data-track-btn') || 'all';
+        filterCourses();
+      })
+    );
+    levelBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeLevel = btn.getAttribute('data-level-btn') || 'all';
+        filterCourses();
+      })
+    );
+    resetBtn?.addEventListener('click', () => {
+      activeTrack = 'all';
+      activeLevel = 'all';
+      if (searchInput) searchInput.value = '';
+      filterCourses();
+    });
+
+    filterCourses();
+  </script>
+</Layout>

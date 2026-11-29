@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getContactPage, buildWhatsAppLink } from '../lib/api.js';
+
+const contact = await getContactPage();
+const directWhatsAppUrl = buildWhatsAppLink(
+  contact.whatsapp_default_message,
+  contact.whatsapp_number
+);
+---
+
+<Layout
+  title="Contact & Book a Class | Robotics Lab Maadi"
+  description={contact.subtitle}
+  ogTitle="Contact Robotics Lab Maadi — WhatsApp & Facebook"
+  ogUrl={Astro.url.href}
+>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display font-bold text-xs">
+          📍 Maadi, Cairo • Easy Registration
+        </span>
+        <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-slate-900">
+          {contact.title}
+        </h1>
+        <p class="mt-2 text-lg text-slate-600 font-semibold">
+          {contact.subtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Maadi Branch & Facebook / Social Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-7 rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] space-y-5">
+            <div>
+              <span class="text-xs font-display font-bold text-sky-600 uppercase">
+                Our Location
+              </span>
+              <h2 class="font-display font-bold text-2xl text-slate-900 mt-0.5">
+                {contact.branch_name}
+              </h2>
+              <p class="text-sm font-semibold text-slate-600 mt-1">{contact.address}</p>
+            </div>
+
+            <div class="space-y-2.5 pt-4 border-t border-slate-100 text-sm font-semibold">
+              <div>
+                <span class="text-slate-400 text-xs block">📞 Phone / WhatsApp</span>
+                <a href={`tel:${contact.phone}`} class="text-slate-900 hover:text-sky-600 font-bold">
+                  {contact.phone}
+                </a>
+              </div>
+              <div>
+                <span class="text-slate-400 text-xs block">🕒 Working Hours</span>
+                <span class="text-slate-800">{contact.working_hours}</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 space-y-2.5">
+              <a
+                href="https://www.facebook.com/RoboticsLabMaadi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm flex items-center justify-center gap-2 border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+              >
+                👍 Facebook: facebook.com/RoboticsLabMaadi ↗
+              </a>
+              <a
+                href={directWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-sm flex items-center justify-center gap-2 border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+              >
+                💬 Chat Directly on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          {contact.google_maps_embed_url && (
+            <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_5px_0_#0f172a] overflow-hidden h-64">
+              <iframe
+                src={contact.google_maps_embed_url}
+                title="Robotics Lab Maadi Map"
+                class="w-full h-full border-0"
+                loading="lazy"
+              />
+            </div>
+          )}
+        </div>
+
+        <!-- Right: Kid-Friendly Class & Prototype Booking Form -->
+        <div class="lg:col-span-7">
+          <div class="p-7 sm:p-9 rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] space-y-6">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display font-bold text-xs">
+                ⚡ 1-Minute Class Registration
+              </span>
+              <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-slate-900">
+                Book a Robotics or Python Class!
+              </h2>
+              <p class="text-sm text-slate-600 font-semibold mt-1">
+                Pick the course below and send your message straight to our Maadi WhatsApp desk!
+              </p>
+            </div>
+
+            <form
+              id="whatsapp-booking-form"
+              data-whatsapp-number={contact.whatsapp_number}
+              class="space-y-4"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-display font-bold text-slate-700 mb-1.5">
+                    Parent or Student Name *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="e.g., Omar / Mrs. Nadia"
+                    class="w-full px-4 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-sky-500 focus:bg-white text-slate-900 font-bold text-sm focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-display font-bold text-slate-700 mb-1.5">
+                    Choose Course or Service *
+                  </label>
+                  <select
+                    name="inquiry_type"
+                    class="w-full px-4 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-sky-500 focus:bg-white text-slate-900 font-bold text-sm focus:outline-none"
+                  >
+                    <option value="Robotics Level 1: Smart Home & Bluetooth Car">
+                      🤖 Robotics Level 1: Bluetooth Car (Beginner)
+                    </option>
+                    <option value="Robotics Level 2: Ultrasonic Radar & Secret Lock">
+                      🤖 Robotics Level 2: Ultrasonic & Smart Lock
+                    </option>
+                    <option value="Robotics Level 3: IoT Weather & Robotic Arm">
+                      🤖 Robotics Level 3: IoT & Robotic Arm
+                    </option>
+                    <option value="Python Level 1: Coding Foundations & Mini-Games">
+                      🐍 Python Level 1: Foundations & Turtle Games
+                    </option>
+                    <option value="Python Level 2: 2D Video Games (Pygame) & OOP">
+                      🐍 Python Level 2: 2D Games (Pygame) & Apps
+                    </option>
+                    <option value="Python Level 3: AI Vision & Python-for-Robotics">
+                      🐍 Python Level 3: AI Vision & Robot Control
+                    </option>
+                    <option value="Custom Hardware Prototyping / 3D Printing / PCB">
+                      ⚙️ Custom Hardware Prototyping / 3D Print
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-display font-bold text-slate-700 mb-1.5">
+                  Child’s Age & Preferred Days (or Project Idea) *
+                </label>
+                <textarea
+                  name="details"
+                  rows="4"
+                  required
+                  placeholder="e.g., My son is 9 years old and free on Fridays or Saturdays!"
+                  class="w-full px-4 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-sky-500 focus:bg-white text-slate-900 font-bold text-sm focus:outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold text-base border-2 border-slate-900 shadow-[0_4px_0_#0f172a] hover:-translate-y-0.5 transition-all"
+              >
+                🚀 Send Booking on WhatsApp →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById('whatsapp-booking-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const name = formData.get('name') || '';
+        const type = formData.get('inquiry_type') || '';
+        const details = formData.get('details') || '';
+        const rawPhone = form.getAttribute('data-whatsapp-number') || '201000000000';
+        const phone = rawPhone.replace(/[^0-9]/g, '');
+
+        const message = [
+          'Hello Robotics Lab Maadi!',
+          `Name: ${name}`,
+          `Course / Service: ${type}`,
+          `Details: ${details}`,
+        ].join('\n');
+
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</Layout>

@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getAboutPage, getContactPage, buildWhatsAppLink } from '../lib/api.js';
+
+const [about, contact] = await Promise.all([getAboutPage(), getContactPage()]);
+---
+
+<Layout
+  title="About Robotics Lab Maadi | Friendly Kids STEM & Hardware Center"
+  description={about.subtitle}
+  ogTitle="About Robotics Lab Maadi"
+  ogImage="/images/gallery/maadi-team-selfie.jpg"
+  ogUrl={Astro.url.href}
+>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display font-bold text-xs">
+            👋 Welcome to Robotics Lab Maadi
+          </span>
+          <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-900">
+            {about.title}
+          </h1>
+          <p class="text-lg text-slate-600 font-semibold leading-relaxed">
+            {about.subtitle}
+          </p>
+          <div
+            class="text-sm text-slate-600 font-semibold leading-relaxed space-y-2"
+            set:html={about.story_body}
+          />
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href="https://www.facebook.com/RoboticsLabMaadi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+            >
+              👍 Visit Our Facebook Page ↗
+            </a>
+            <a
+              href={buildWhatsAppLink(
+                "Hello Robotics Lab Maadi! We'd love to visit the lab and learn about your courses!",
+                contact.whatsapp_number
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+            >
+              💬 Message Us on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <img
+            src="/images/gallery/maadi-team-selfie.jpg"
+            alt="Robotics Lab Maadi Instructors and Students"
+            class="w-full h-72 sm:h-80 object-cover rounded-2xl border-2 border-slate-900"
+          />
+        </div>
+      </div>
+
+      <!-- Mission & Vision -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-3xl bg-sky-50 border-2 border-sky-300 space-y-2">
+          <div class="font-display font-bold text-sky-700 text-sm">🎯 OUR MISSION</div>
+          <p class="font-display font-bold text-xl text-slate-900 leading-snug">
+            {about.mission_statement}
+          </p>
+        </div>
+        <div class="p-7 rounded-3xl bg-amber-50 border-2 border-amber-300 space-y-2">
+          <div class="font-display font-bold text-amber-800 text-sm">🌟 OUR VISION</div>
+          <p class="font-display font-bold text-xl text-slate-900 leading-snug">
+            {about.vision_statement}
+          </p>
+        </div>
+      </div>
+
+      <!-- Lab Zones -->
+      <div>
+        <h2 class="font-display font-bold text-3xl text-slate-900 mb-6">
+          🏫 Inside Our Maadi Lab Spaces
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {about.lab_zones.map((zone) => (
+            <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_5px_0_#0f172a] overflow-hidden flex flex-col">
+              {zone.image_url && (
+                <img
+                  src={zone.image_url}
+                  alt={zone.zone_name}
+                  class="w-full h-48 object-cover"
+                  loading="lazy"
+                />
+              )}
+              <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                <div>
+                  <h3 class="font-display font-bold text-xl text-slate-900">
+                    {zone.zone_name}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-slate-600 font-semibold">
+                    {zone.description}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 text-xs font-bold text-sky-700">
+                  🧰 {zone.key_equipment}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

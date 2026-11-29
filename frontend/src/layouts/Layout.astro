@@ -1,0 +1,416 @@
+---
+import { buildWhatsAppLink, FALLBACK_CONTACT } from '../lib/api.js';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogUrl?: string;
+  ogType?: string;
+}
+
+// Enforce zero-cache on Vercel SSR responses so Wagtail CMS edits reflect immediately
+Astro.response.headers.set(
+  'Cache-Control',
+  'no-cache, no-store, must-revalidate, max-age=0'
+);
+Astro.response.headers.set('Pragma', 'no-cache');
+Astro.response.headers.set('Expires', '0');
+
+const {
+  title = 'Robotics Lab Maadi | Fun Kids Robotics, Python Coding & Prototyping',
+  description = 'Maadi’s friendly hands-on academy for Kids & Teens! Explore 3 Robotics Levels, 3 Python Coding Levels, real student robot builds, and custom hardware prototyping.',
+  ogTitle,
+  ogDescription,
+  ogImage = '/images/gallery/hero-fun-robotics.jpg',
+  ogUrl,
+  ogType = 'website',
+} = Astro.props;
+
+const formattedTitle = title.includes('Robotics Lab')
+  ? title
+  : `${title} | Robotics Lab Maadi`;
+
+const resolvedOgTitle = ogTitle || formattedTitle;
+const resolvedOgDescription = ogDescription || description;
+const resolvedOgUrl = ogUrl || Astro.url.href;
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, Astro.url.origin).toString();
+
+const currentPath = Astro.url.pathname;
+const defaultWhatsAppUrl = buildWhatsAppLink(
+  FALLBACK_CONTACT.whatsapp_default_message,
+  FALLBACK_CONTACT.whatsapp_number
+);
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/courses', label: 'Courses (6)' },
+  { href: '/gallery', label: 'Photo Gallery' },
+  { href: '/projects', label: 'Student Builds' },
+  { href: '/prototyping', label: 'Prototyping' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{formattedTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={resolvedOgUrl} />
+
+    <!-- Dynamic OpenGraph Tags for WhatsApp & Facebook Previews -->
+    <meta property="og:site_name" content="Robotics Lab Maadi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={resolvedOgTitle} />
+    <meta property="og:description" content={resolvedOgDescription} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={resolvedOgTitle} />
+    <meta property="og:url" content={resolvedOgUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={resolvedOgTitle} />
+    <meta name="twitter:description" content={resolvedOgDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Kid-Friendly Rounded Fonts: Fredoka + Nunito + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[#F8FBFF] text-slate-800 font-sans antialiased selection:bg-sky-200 selection:text-slate-900 min-h-screen flex flex-col">
+    <!-- Cheerful Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-500 text-white text-xs font-bold">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 font-display text-[11px]">
+            MAADI, CAIRO
+          </span>
+          <span>🤖 3 Robotics Courses + 🐍 3 Python Courses for Kids & Teens (Ages 7–18)!</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://www.facebook.com/RoboticsLabMaadi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-amber-200 underline decoration-white/50"
+          >
+            Facebook: @RoboticsLabMaadi ↗
+          </a>
+          <a
+            href={FALLBACK_CONTACT.instagram_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1 hover:text-amber-200"
+          >
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Kid-Friendly Navbar with Instant Search -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+        <!-- Friendly Robot Logo (Inspired by Facebook/Drive Blueprint Robot) -->
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500 border-2 border-slate-900 shadow-[0_3px_0_#0f172a] flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="16" width="44" height="34" rx="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+              <rect x="15" y="25" width="13" height="9" rx="3.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+              <rect x="36" y="25" width="13" height="9" rx="3.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+              <path d="M28 29H36" stroke="#0284C7" stroke-width="2.5"/>
+              <circle cx="21.5" cy="29.5" r="2.2" fill="#0F172A"/>
+              <circle cx="42.5" cy="29.5" r="2.2" fill="#0F172A"/>
+              <path d="M25 41C28 45 36 45 39 41" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M32 6V16" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="4" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-xl text-slate-900 leading-none flex items-center gap-1.5">
+              Robotics Lab
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                Maadi
+              </span>
+            </div>
+            <p class="text-xs font-bold text-sky-600 mt-0.5">
+              Fun With Robotics & Python!
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Pills -->
+        <nav class="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
+          {navLinks.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'px-3.5 py-2 rounded-xl text-sm font-bold transition-all',
+                  isActive
+                    ? 'bg-sky-500 text-white shadow-sm'
+                    : 'text-slate-700 hover:bg-sky-50 hover:text-sky-600',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- Quick Header Course Search + WhatsApp CTA -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <form action="/courses" method="get" class="relative">
+            <input
+              type="search"
+              name="q"
+              placeholder="Search Robotics, Python, Age..."
+              aria-label="Search courses"
+              class="w-52 lg:w-60 pl-9 pr-3 py-2 rounded-xl bg-sky-50/80 border-2 border-sky-200 focus:border-sky-500 focus:bg-white text-xs font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none transition-all"
+            />
+            <svg
+              class="w-4 h-4 text-sky-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+            </svg>
+          </form>
+
+          <a
+            href={defaultWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-semibold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a] active:translate-y-0.5 transition-all"
+          >
+            <span>💬 Book Class</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="xl:hidden p-2.5 rounded-xl bg-sky-50 border-2 border-sky-200 text-slate-800 hover:border-sky-500"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer with Search Bar -->
+      <div id="mobile-menu" class="hidden xl:hidden border-t-2 border-sky-100 bg-white px-4 pt-4 pb-6 space-y-3 shadow-xl">
+        <form action="/courses" method="get" class="relative">
+          <input
+            type="search"
+            name="q"
+            placeholder="🔍 Search courses (e.g. Python, Bluetooth Car, Age 9)..."
+            class="w-full pl-4 pr-10 py-3 rounded-xl bg-sky-50 border-2 border-sky-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-500"
+          />
+        </form>
+        <div class="grid grid-cols-2 gap-2">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 hover:bg-sky-100 hover:text-sky-700"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-2">
+          <a
+            href={defaultWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-display font-bold text-center text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+          >
+            💬 Book via WhatsApp
+          </a>
+          <a
+            href="https://www.facebook.com/RoboticsLabMaadi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 rounded-xl bg-blue-600 text-white font-display font-bold text-center text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+          >
+            👍 Visit Facebook Page
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Graph-Paper Notebook Background Inspired by Robotics Lab Maadi Brand -->
+    <main class="flex-1 bg-notebook-grid bg-[size:32px_32px]">
+      <slot />
+    </main>
+
+    <!-- Floating Friendly WhatsApp Quick Button -->
+    <a
+      href={defaultWhatsAppUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-sm border-2 border-slate-900 shadow-[0_4px_0_#0f172a] hover:-translate-y-0.5 transition-all"
+      aria-label="Chat with Robotics Lab Maadi on WhatsApp"
+    >
+      <span>💬 Ask Us on WhatsApp</span>
+    </a>
+
+    <!-- Kid-Friendly Colorful Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t-4 border-sky-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div class="space-y-4">
+            <div class="font-display font-bold text-white text-2xl flex items-center gap-2">
+              🤖 Robotics Lab <span class="text-amber-400 text-base">Maadi</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Where kids & teens in Maadi learn real Arduino Robotics, Electronics, and Python Coding in fun 12-session levels—plus custom hardware prototyping!
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a
+                href="https://www.facebook.com/RoboticsLabMaadi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors"
+              >
+                Facebook: @RoboticsLabMaadi
+              </a>
+              <a
+                href={FALLBACK_CONTACT.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition-colors"
+              >
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-display font-bold text-amber-400 text-base mb-3">
+              🤖 Robotics Courses
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="/courses/robotics-level-1-arduino-bluetooth-car" class="hover:text-sky-300">
+                  Level 1: Smart Home & Bluetooth Car
+                </a>
+              </li>
+              <li>
+                <a href="/courses/robotics-level-2-sensors-smart-locks" class="hover:text-sky-300">
+                  Level 2: Ultrasonic Radar & Secret Lock
+                </a>
+              </li>
+              <li>
+                <a href="/courses/robotics-level-3-iot-robotic-arm" class="hover:text-sky-300">
+                  Level 3: IoT Weather & Robotic Arm
+                </a>
+              </li>
+              <li>
+                <a href="/gallery" class="hover:text-amber-300 font-bold">
+                  📸 View Maadi Classroom Gallery →
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display font-bold text-emerald-400 text-base mb-3">
+              🐍 Python Courses
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="/courses/python-level-1-kids-coding-foundations" class="hover:text-emerald-300">
+                  Python Level 1: Coding, Lists & Turtle Games
+                </a>
+              </li>
+              <li>
+                <a href="/courses/python-level-2-game-dev-oop" class="hover:text-emerald-300">
+                  Python Level 2: 2D Games (Pygame) & Apps
+                </a>
+              </li>
+              <li>
+                <a href="/courses/python-level-3-ai-vision-robotics" class="hover:text-emerald-300">
+                  Python Level 3: AI Vision & Robot Control
+                </a>
+              </li>
+              <li>
+                <a href="/prototyping" class="hover:text-sky-300">
+                  ⚙️ Custom Hardware Prototyping
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display font-bold text-sky-400 text-base mb-3">
+              📍 Visit Us in Maadi
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li class="text-white font-bold">{FALLBACK_CONTACT.branch_name}</li>
+              <li>{FALLBACK_CONTACT.address}</li>
+              <li class="text-xs text-slate-400">{FALLBACK_CONTACT.working_hours}</li>
+              <li class="pt-2">
+                <a
+                  href={defaultWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold"
+                >
+                  💬 Message Maadi Team on WhatsApp →
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
+          <p>© {new Date().getFullYear()} Robotics Lab Maadi. Made with ❤️ for Young Engineers.</p>
+          <a
+            href="https://www.facebook.com/RoboticsLabMaadi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-white"
+          >
+            facebook.com/RoboticsLabMaadi
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          menu.classList.toggle('hidden');
+        });
+      }
+    </script>
+  </body>
+</html>
