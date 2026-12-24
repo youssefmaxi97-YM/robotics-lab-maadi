@@ -17,242 +17,387 @@ const [home, courses, contact] = await Promise.all([
 const allCourses = courses && courses.length > 0 ? courses : home.featured_courses;
 
 const whatsappBookUrl = buildWhatsAppLink(
-  "Hello Robotics Lab Maadi! I'd like to help my child join a Robotics or Python course!",
+  "Hello Robotics Lab Maadi! I'd like to enroll my child in a Robotics or Python course.",
   contact.whatsapp_number
 );
 ---
 
 <Layout
-  title="Robotics Lab Maadi | Fun Kids Robotics, Python Coding & Prototyping"
+  title="Robotics Lab Maadi | Kids Robotics, Python Coding & Hardware Prototyping"
   description={home.hero_subtitle}
-  ogTitle="Robotics Lab Maadi — 3 Robotics Courses + 3 Python Courses for Kids & Teens!"
+  ogTitle="Robotics Lab Maadi — Robotics & Python Academy for Kids & Teens"
   ogDescription={home.hero_subtitle}
   ogImage={home.hero_image_url}
   ogUrl={Astro.url.href}
 >
-  <!-- Bright, Playful, Kid-Friendly Hero Section -->
-  <section class="relative overflow-hidden py-10 sm:py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Left: Welcoming Headline + Easy Course Search -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-900 font-display font-semibold text-sm shadow-sm">
-            <span>🚀</span>
-            <span>{home.hero_badge}</span>
+  <!-- Modern White & Blue Hero Section -->
+  <section class="relative overflow-hidden bg-hero-mesh border-b border-slate-100">
+    <div class="absolute inset-0 bg-subtle-dots opacity-50 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy & Interactive Course Search -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-semibold tracking-wide">
+            <span class="h-2 w-2 rounded-full bg-brand-600"></span>
+            <span>Maadi’s Modern STEM & Hardware Lab • Ages 7–18</span>
           </div>
 
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-[1.12]">
-            Fun With <span class="text-sky-600">Robotics</span> &{' '}
-            <span class="text-emerald-600">Python</span> for Kids & Teens!
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-slate-900 leading-[1.08] tracking-tight">
+            Build Real Robots.{' '}
+            <span class="bg-gradient-to-r from-brand-600 to-skyline-500 bg-clip-text text-transparent">
+              Master Python &amp; AI.
+            </span>
           </h1>
 
-          <p class="text-lg text-slate-600 font-semibold leading-relaxed max-w-2xl">
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
             {home.hero_subtitle}
           </p>
 
-          <!-- Instant Kid- & Parent-Friendly Search Bar -->
+          <!-- Sleek Unified Course Search Bar -->
           <form
             action="/courses"
             method="get"
-            class="bg-white p-2.5 rounded-2xl border-2 border-slate-900 shadow-[0_5px_0_#0f172a] flex flex-col sm:flex-row gap-2 max-w-2xl"
+            class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-card focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10 flex flex-col sm:flex-row gap-2 max-w-xl transition-all"
           >
             <div class="relative flex-1">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+              <svg
+                class="w-5 h-5 text-brand-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+              </svg>
               <input
                 type="search"
                 name="q"
                 placeholder="Search courses: Bluetooth Car, Python, Age 9, Robotic Arm..."
-                class="w-full pl-11 pr-4 py-3 rounded-xl bg-sky-50/70 text-slate-900 font-bold text-sm placeholder:text-slate-400 focus:outline-none focus:bg-sky-50"
+                class="w-full pl-11 pr-4 py-3 rounded-xl bg-transparent text-slate-900 font-medium text-sm placeholder:text-slate-400 focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm transition-colors shrink-0"
+              class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors shrink-0"
             >
-              Find Course →
+              Find Course
             </button>
           </form>
 
-          <!-- 1-Click Quick Filter Chips -->
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span class="text-slate-500">Quick Pick:</span>
+          <!-- Quick Discovery Pills -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="text-slate-400">Popular:</span>
             <a
               href="/courses?track=robotics"
-              class="px-3.5 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 transition-colors"
+              class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-400 hover:text-brand-700 text-slate-700 transition-colors"
             >
-              🤖 3 Robotics Courses
+              Robotics Track (3 Levels)
             </a>
             <a
               href="/courses?track=python"
-              class="px-3.5 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 transition-colors"
+              class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-400 hover:text-brand-700 text-slate-700 transition-colors"
             >
-              🐍 3 Python Courses
-            </a>
-            <a
-              href="/courses?level=Level+1"
-              class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-colors"
-            >
-              ⭐ Beginners (Ages 7–11)
+              Python &amp; AI (3 Levels)
             </a>
             <a
               href="/gallery"
-              class="px-3.5 py-1.5 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-800 border border-orange-300 transition-colors"
+              class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-400 hover:text-brand-700 text-slate-700 transition-colors"
             >
-              📸 Maadi Lab Photos
+              Lab Photo Gallery
             </a>
           </div>
 
-          <!-- Action Buttons -->
+          <!-- Primary & Secondary CTAs -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="/courses"
-              class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold text-base border-2 border-slate-900 shadow-[0_4px_0_#0f172a] hover:-translate-y-0.5 transition-all"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-skyline-600 hover:from-brand-700 hover:to-skyline-600 text-white font-semibold text-sm shadow-glow hover:-translate-y-0.5 transition-all"
             >
-              🎯 Browse All 6 Courses
+              <span>Explore All 6 Courses</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
             </a>
             <a
               href={whatsappBookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-base border-2 border-slate-900 shadow-[0_4px_0_#0f172a] hover:-translate-y-0.5 transition-all"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 font-semibold text-sm shadow-sm transition-all"
             >
-              💬 Book on WhatsApp
+              <span>Book a Free Trial</span>
             </a>
           </div>
         </div>
 
-        <!-- Right: Authentic Robotics Lab Maadi Hero Photo Frame -->
-        <div class="lg:col-span-5">
-          <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_8px_0_#0f172a] p-3 sm:p-4">
-            <div class="relative rounded-2xl overflow-hidden aspect-[16/10]">
-              <img
-                src="/images/gallery/hero-fun-robotics.jpg"
-                alt="Fun With Robotics at Robotics Lab Maadi"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <!-- Mini Photo Strip of Real Smiling Maadi Students -->
-            <div class="grid grid-cols-3 gap-2.5 mt-3">
-              <a href="/gallery" class="rounded-xl overflow-hidden aspect-[4/3] border border-sky-200 group">
+        <!-- Right: Modern Editorial Bento Photo Mosaic -->
+        <div class="lg:col-span-6">
+          <div class="relative">
+            <!-- Soft ambient blue halo -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-brand-200/40 via-skyline-100/40 to-transparent rounded-[2rem] blur-2xl pointer-events-none"></div>
+
+            <div class="relative grid grid-cols-12 gap-3.5">
+              <!-- Main Featured Hero Image -->
+              <div class="col-span-12 relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-card aspect-[16/10]">
+                <img
+                  src="/images/gallery/hero-fun-robotics.jpg"
+                  alt="2WD Arduino Ultrasonic Robot Car at Robotics Lab Maadi"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/80 via-brand-950/20 to-transparent p-5 flex items-end justify-between">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+                      Hands-On Learning
+                    </p>
+                    <p class="text-white font-display font-bold text-base sm:text-lg">
+                      Every Student Builds Real Hardware
+                    </p>
+                  </div>
+                  <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-medium">
+                    12 Sessions / Level
+                  </span>
+                </div>
+              </div>
+
+              <!-- Two Crisp Secondary Classroom Photos -->
+              <a
+                href="/gallery"
+                class="col-span-6 group relative rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-soft aspect-[4/3]"
+              >
                 <img
                   src="/images/gallery/students-thumbs-up-lab.jpg"
-                  alt="Smiling Maadi students in robotics class"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                  alt="Students smiling in Maadi Robotics Lab classroom"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 to-transparent p-3">
+                  <p class="text-white text-xs font-semibold">Small-Group Mentoring</p>
+                </div>
               </a>
-              <a href="/gallery" class="rounded-xl overflow-hidden aspect-[4/3] border border-sky-200 group">
+
+              <a
+                href="/gallery"
+                class="col-span-6 group relative rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-soft aspect-[4/3]"
+              >
                 <img
                   src="/images/gallery/bluetooth-cars-team.jpg"
-                  alt="Students with completed Bluetooth RC cars"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                  alt="Students with completed Bluetooth RC robot cars"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              </a>
-              <a href="/gallery" class="rounded-xl overflow-hidden aspect-[4/3] border border-sky-200 group">
-                <img
-                  src="/images/gallery/ultrasonic-breadboard.jpg"
-                  alt="Ultrasonic sensor and LCD circuit"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 to-transparent p-3">
+                  <p class="text-white text-xs font-semibold">Bluetooth Robot Cars</p>
+                </div>
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Cheerful Key Stats Cards -->
-      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {home.key_stats.map((stat, i) => {
-          const cardStyles = [
-            'bg-sky-50 border-sky-300 text-sky-700',
-            'bg-amber-50 border-amber-300 text-amber-700',
-            'bg-emerald-50 border-emerald-300 text-emerald-700',
-            'bg-orange-50 border-orange-300 text-orange-700',
-          ];
-          const cls = cardStyles[i % cardStyles.length];
-          return (
-            <div class={`p-5 rounded-3xl border-2 ${cls} bg-white shadow-sm`}>
-              <div class="font-display font-bold text-2xl sm:text-3xl">
-                {stat.stat_value}
-              </div>
-              <div class="mt-1 font-display font-bold text-slate-900 text-sm sm:text-base">
-                {stat.stat_label}
-              </div>
-              {stat.stat_detail && (
-                <p class="mt-0.5 text-xs text-slate-600 font-semibold">{stat.stat_detail}</p>
-              )}
+      <!-- Clean Stats Strip -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {home.key_stats.map((stat) => (
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-soft hover:border-brand-300 transition-all">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-600">
+              {stat.stat_value}
             </div>
-          );
-        })}
+            <div class="mt-1 font-display font-bold text-slate-900 text-sm sm:text-base">
+              {stat.stat_label}
+            </div>
+            {stat.stat_detail && (
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">{stat.stat_detail}</p>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Clear Learning Path: 3 Robotics Courses + 3 Python Courses -->
-  <section class="py-16 bg-white border-y-2 border-sky-100">
+  <!-- Modern 2-Track Progressive Roadmap (Robotics vs. Python) -->
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 font-display font-bold text-xs uppercase">
-          Easy Step-by-Step Learning Roadmap
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">
+          Structured Curriculum
         </span>
-        <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl text-slate-900">
-          2 Exciting Tracks × 3 Progressive Levels!
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Two Clear Pathways From Beginner to Innovator
         </h2>
-        <p class="mt-2 text-slate-600 font-semibold">
-          Each level is 12 fun, project-packed sessions. Kids can start in Robotics, Python, or combine both!
+        <p class="mt-3 text-slate-600 text-base">
+          Each track is structured into 3 progressive 12-session levels—designed so kids build real confidence and tangible projects every week.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Robotics Track Roadmap Box -->
-        <div class="rounded-3xl bg-sky-50 border-2 border-sky-300 p-7 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500 text-white font-display font-bold text-sm">
-              🤖 Robotics & Arduino Track
+        <!-- Track 1: Robotics Engineering -->
+        <div class="rounded-3xl bg-gradient-to-b from-brand-50/80 to-white border border-brand-200/80 p-7 sm:p-8 shadow-soft space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">
+                  Robotics &amp; Electronics Track
+                </h3>
+                <p class="text-xs font-medium text-brand-700">
+                  Ages 7–17 • Individual Arduino &amp; Sensor Kits
+                </p>
+              </div>
             </div>
-            <span class="text-xs font-bold text-sky-800">Ages 7–17 • Real Kits</span>
+            <a href="/courses?track=robotics" class="text-xs font-semibold text-brand-600 hover:text-brand-800 shrink-0">
+              View all →
+            </a>
           </div>
+
           <div class="space-y-3">
-            <a href="/courses/robotics-level-1-arduino-bluetooth-car" class="block p-4 rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-500 transition-all">
-              <div class="font-display font-bold text-sky-700 text-sm">⭐ Level 1 (Beginner • Ages 7–11)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">Smart Home & Bluetooth RC Robot Car</div>
-              <p class="text-xs text-slate-600 mt-0.5">LEDs, Ambulance Siren, Soldering Motors, H-Bridge, LDR & Android Bluetooth Car!</p>
+            <a
+              href="/courses/robotics-level-1-arduino-bluetooth-car"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-brand-400 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                L1
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-brand-700 transition-colors">
+                    Smart Home &amp; Bluetooth RC Robot Car
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 7–11</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  Circuits, LEDs, Ambulance Siren, Soldering Motors, H-Bridge, LDR &amp; Android Bluetooth Car.
+                </p>
+              </div>
             </a>
-            <a href="/courses/robotics-level-2-sensors-smart-locks" class="block p-4 rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-500 transition-all">
-              <div class="font-display font-bold text-sky-700 text-sm">⭐⭐ Level 2 (Intermediate • Ages 9–14)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">Ultrasonic Radar, LCD & Secret Knock Lock</div>
-              <p class="text-xs text-slate-600 mt-0.5">C++ Loops, Servo Motors, HC-SR04 Ultrasonic Distance, 16x2 LCD & Smart Door Locks!</p>
+
+            <a
+              href="/courses/robotics-level-2-sensors-smart-locks"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-brand-400 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                L2
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-brand-700 transition-colors">
+                    Ultrasonic Radar, LCD &amp; Secret Knock Lock
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 9–14</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  C++ Loops, Servo Motors, HC-SR04 Ultrasonic Distance, 16x2 LCD &amp; Smart Door Locks.
+                </p>
+              </div>
             </a>
-            <a href="/courses/robotics-level-3-iot-robotic-arm" class="block p-4 rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-500 transition-all">
-              <div class="font-display font-bold text-sky-700 text-sm">⭐⭐⭐ Level 3 (Advanced • Ages 11–17)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">IoT Weather Station & Multi-DOF Robotic Arm</div>
-              <p class="text-xs text-slate-600 mt-0.5">RGB Mixing, Climate LCD, Internet PIR Alarm & Color-Sorting Servo Robot Arm!</p>
+
+            <a
+              href="/courses/robotics-level-3-iot-robotic-arm"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-brand-400 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                L3
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-brand-700 transition-colors">
+                    IoT Weather Station &amp; Multi-DOF Robotic Arm
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 11–17</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  RGB Mixing, Climate LCD Monitor, Internet PIR Alarm &amp; Color-Sorting Robotic Arm.
+                </p>
+              </div>
             </a>
           </div>
         </div>
 
-        <!-- Python Track Roadmap Box -->
-        <div class="rounded-3xl bg-emerald-50 border-2 border-emerald-300 p-7 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-600 text-white font-display font-bold text-sm">
-              🐍 Python Coding & AI Track
+        <!-- Track 2: Python Coding & AI -->
+        <div class="rounded-3xl bg-gradient-to-b from-skyline-50/90 to-white border border-sky-200/80 p-7 sm:p-8 shadow-soft space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-skyline-600 text-white flex items-center justify-center shadow-md shadow-skyline-600/20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8 9 3 3-3 3m5 0h3M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">
+                  Python Coding &amp; AI Track
+                </h3>
+                <p class="text-xs font-medium text-skyline-600">
+                  Ages 8–18 • Games, Desktop Apps &amp; Computer Vision
+                </p>
+              </div>
             </div>
-            <span class="text-xs font-bold text-emerald-800">Ages 8–18 • Games & AI</span>
+            <a href="/courses?track=python" class="text-xs font-semibold text-skyline-600 hover:text-brand-800 shrink-0">
+              View all →
+            </a>
           </div>
+
           <div class="space-y-3">
-            <a href="/courses/python-level-1-kids-coding-foundations" class="block p-4 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-500 transition-all">
-              <div class="font-display font-bold text-emerald-700 text-sm">⭐ Level 1 (Beginner • Ages 8–12)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">Junior Coders, Lists Puzzles & Mini-Games</div>
-              <p class="text-xs text-slate-600 mt-0.5">Variables, If/Else Quizzes, Loops, Colorful Turtle Art, Lists & Arcade Games!</p>
+            <a
+              href="/courses/python-level-1-kids-coding-foundations"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-skyline-500 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-skyline-50 text-skyline-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-skyline-600 group-hover:text-white transition-colors">
+                P1
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-skyline-600 transition-colors">
+                    Junior Coders, Lists Puzzles &amp; Mini-Games
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 8–12</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  Variables, If/Else Quizzes, Loops, Turtle Graphics, Lists Problem Solving &amp; Arcade Games.
+                </p>
+              </div>
             </a>
-            <a href="/courses/python-level-2-game-dev-oop" class="block p-4 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-500 transition-all">
-              <div class="font-display font-bold text-emerald-700 text-sm">⭐⭐ Level 2 (Intermediate • Ages 10–15)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">2D Video Games (Pygame), OOP & Desktop Apps</div>
-              <p class="text-xs text-slate-600 mt-0.5">Dictionaries, Kid-Friendly Classes, Tkinter Windows & 60-FPS Pygame Arcade Games!</p>
+
+            <a
+              href="/courses/python-level-2-game-dev-oop"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-skyline-500 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-skyline-50 text-skyline-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-skyline-600 group-hover:text-white transition-colors">
+                P2
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-skyline-600 transition-colors">
+                    2D Game Development (Pygame) &amp; OOP
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 10–15</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  Dictionaries, Classes (OOP), Tkinter Desktop Apps &amp; 60-FPS 2D Pygame Arcade Games.
+                </p>
+              </div>
             </a>
-            <a href="/courses/python-level-3-ai-vision-robotics" class="block p-4 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-500 transition-all">
-              <div class="font-display font-bold text-emerald-700 text-sm">⭐⭐⭐ Level 3 (Advanced • Ages 12–18)</div>
-              <div class="font-display font-bold text-slate-900 text-lg">AI, Computer Vision & Python-for-Robotics</div>
-              <p class="text-xs text-slate-600 mt-0.5">OpenCV Camera Vision, Hand-Gesture AI & Controlling Real Arduino Robots from Python!</p>
+
+            <a
+              href="/courses/python-level-3-ai-vision-robotics"
+              class="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-skyline-500 hover:shadow-md transition-all"
+            >
+              <span class="w-9 h-9 rounded-xl bg-skyline-50 text-skyline-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-skyline-600 group-hover:text-white transition-colors">
+                P3
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-skyline-600 transition-colors">
+                    AI, Computer Vision &amp; Python-for-Robotics
+                  </h4>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Ages 12–18</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                  Live APIs, OpenCV Camera Vision, Hand-Gesture AI &amp; Controlling Real Arduino Hardware.
+                </p>
+              </div>
             </a>
           </div>
         </div>
@@ -260,41 +405,41 @@ const whatsappBookUrl = buildWhatsAppLink(
     </div>
   </section>
 
-  <!-- All 6 Courses Interactive Grid with Instant Filter -->
-  <section class="py-16">
+  <!-- Interactive 6-Course Showcase Grid -->
+  <section class="py-20 bg-slate-50/70 border-y border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
         <div>
-          <span class="text-xs font-display font-bold uppercase text-sky-600">
-            Pick Your Favorite Adventure
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">
+            Course Catalog
           </span>
-          <h2 class="mt-1 font-display font-bold text-3xl sm:text-4xl text-slate-900">
-            Explore Our 6 Robotics & Python Courses
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+            Explore Our 6 Core Courses
           </h2>
         </div>
 
-        <!-- Track Filter Buttons -->
-        <div class="flex flex-wrap gap-2">
+        <!-- Clean Segmented Filter Control -->
+        <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-sm self-start md:self-auto">
           <button
             type="button"
             data-home-track="all"
-            class="home-track-btn px-4 py-2 rounded-xl font-display font-bold text-sm bg-slate-900 text-white border-2 border-slate-900"
+            class="home-track-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-all"
           >
-            ✨ All 6 Courses
+            All Courses (6)
           </button>
           <button
             type="button"
             data-home-track="robotics"
-            class="home-track-btn px-4 py-2 rounded-xl font-display font-bold text-sm bg-white text-sky-700 border-2 border-sky-300 hover:border-sky-500"
+            class="home-track-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 transition-all"
           >
-            🤖 Robotics (3)
+            Robotics (3)
           </button>
           <button
             type="button"
             data-home-track="python"
-            class="home-track-btn px-4 py-2 rounded-xl font-display font-bold text-sm bg-white text-emerald-700 border-2 border-emerald-300 hover:border-emerald-500"
+            class="home-track-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 transition-all"
           >
-            🐍 Python (3)
+            Python (3)
           </button>
         </div>
       </div>
@@ -305,68 +450,75 @@ const whatsappBookUrl = buildWhatsAppLink(
           return (
             <article
               data-card-track={course.track_category}
-              class="home-course-card rounded-3xl bg-white border-2 border-slate-900 shadow-[0_5px_0_#0f172a] overflow-hidden flex flex-col hover:-translate-y-1 transition-all"
+              class="home-course-card group rounded-2xl bg-white border border-slate-200/80 shadow-card hover:shadow-card-hover hover:border-brand-300 hover:-translate-y-1 overflow-hidden flex flex-col transition-all duration-300"
             >
-              <div class="relative h-52 overflow-hidden bg-sky-100">
+              <div class="relative aspect-[16/10] overflow-hidden bg-brand-50">
                 <img
                   src={course.cover_image_url}
                   alt={course.title}
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <div class="absolute top-3 left-3 flex items-center gap-2">
                   <span
                     class:list={[
-                      'px-3 py-1 rounded-full font-display font-bold text-xs text-white shadow',
-                      isPython ? 'bg-emerald-600' : 'bg-sky-600',
+                      'px-3 py-1 rounded-full text-[11px] font-semibold text-white shadow-sm backdrop-blur-md',
+                      isPython ? 'bg-skyline-600/95' : 'bg-brand-600/95',
                     ]}
                   >
-                    {isPython ? '🐍 ' : '🤖 '}
                     {course.level_badge}
                   </span>
-                  <span class="px-3 py-1 rounded-full bg-amber-300 text-slate-900 font-display font-bold text-xs shadow">
-                    {course.age_group}
-                  </span>
+                </div>
+                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-800 text-[11px] font-semibold shadow-sm">
+                  {course.age_group}
                 </div>
               </div>
 
-              <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div class="text-xs font-bold text-slate-500 mb-1">
-                    🗓 {course.duration} • {course.skill_level}
+              <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+                    <span class="inline-flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" stroke-linecap="round" />
+                      </svg>
+                      {course.duration}
+                    </span>
+                    <span class="text-slate-300">•</span>
+                    <span class="truncate">{course.skill_level}</span>
                   </div>
-                  <h3 class="font-display font-bold text-xl text-slate-900 leading-snug">
-                    <a href={`/courses/${course.slug}`} class="hover:text-sky-600">
+
+                  <h3 class="font-display font-bold text-lg text-slate-900 leading-snug group-hover:text-brand-600 transition-colors">
+                    <a href={`/courses/${course.slug}`}>
                       {course.title}
                     </a>
                   </h3>
-                  <p class="mt-2 text-sm text-slate-600 line-clamp-3">
+
+                  <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
                     {course.short_summary}
                   </p>
                 </div>
 
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                   <a
                     href={`/courses/${course.slug}`}
-                    class:list={[
-                      'px-4 py-2.5 rounded-xl font-display font-bold text-xs text-white transition-colors',
-                      isPython
-                        ? 'bg-emerald-600 hover:bg-emerald-500'
-                        : 'bg-sky-600 hover:bg-sky-500',
-                    ]}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors"
                   >
-                    See 12-Session Plan →
+                    <span>View Curriculum</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
                   </a>
                   <a
                     href={buildWhatsAppLink(
-                      `Hello Robotics Lab Maadi! I'd like to register for "${course.title}" (${course.age_group}).`,
+                      `Hello Robotics Lab Maadi! I'd like to enroll in "${course.title}" (${course.age_group}).`,
                       contact.whatsapp_number
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-bold text-xs"
+                    class="px-3.5 py-2 rounded-lg bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-semibold transition-colors"
                   >
-                    💬 Book
+                    Book Spot
                   </a>
                 </div>
               </div>
@@ -377,46 +529,49 @@ const whatsappBookUrl = buildWhatsAppLink(
     </div>
   </section>
 
-  <!-- Authentic Maadi Lab Photo Gallery Preview -->
-  <section class="py-16 bg-sky-50/80 border-y-2 border-sky-100">
+  <!-- Modern Classroom Photo Gallery Strip -->
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
-          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-display font-bold text-xs">
-            📸 Real Smiles From Our Maadi Lab!
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">
+            Inside Our Maadi Lab
           </span>
-          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-slate-900">
-            Inside Robotics Lab Maadi Classroom Gallery
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+            Real Students. Real Hardware Builds.
           </h2>
-          <p class="mt-1 text-slate-600 font-semibold">
-            Real photos of our students assembling chassis, wiring ultrasonic sensors, and racing Bluetooth cars!
+          <p class="mt-2 text-slate-600 text-base">
+            Authentic moments from our Maadi sessions—assembling robot chassis, wiring ultrasonic radars, and coding live.
           </p>
         </div>
         <a
           href="/gallery"
-          class="px-5 py-3 rounded-2xl bg-white hover:bg-amber-300 text-slate-900 font-display font-bold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a] transition-all shrink-0"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-sm transition-colors shrink-0"
         >
-          Open All Lab Photos →
+          <span>View Full Gallery</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
         </a>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {GALLERY_PHOTOS.slice(0, 8).map((photo) => (
           <a
             href="/gallery"
-            class="group relative rounded-2xl overflow-hidden bg-white border-2 border-slate-900 shadow-[0_4px_0_#0f172a] aspect-[4/3]"
+            class="group relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 aspect-[4/3] shadow-sm hover:shadow-card-hover transition-all"
           >
             <img
               src={photo.url}
               alt={photo.title}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
             />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent p-3">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-300 text-slate-900">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/15 to-transparent opacity-90 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
                 {photo.tag}
               </span>
-              <p class="text-white font-display font-semibold text-xs mt-1 line-clamp-1">
+              <p class="text-white font-display font-semibold text-xs sm:text-sm mt-0.5 line-clamp-1">
                 {photo.title}
               </p>
             </div>
@@ -426,80 +581,91 @@ const whatsappBookUrl = buildWhatsAppLink(
     </div>
   </section>
 
-  <!-- Custom Hardware Prototyping Section -->
-  <section class="py-16">
+  <!-- Modern Deep-Blue Hardware Prototyping Division Banner -->
+  <section class="py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-slate-900 text-white border-2 border-slate-900 shadow-[0_8px_0_#0284c7] p-8 sm:p-12">
-        <div class="max-w-3xl">
-          <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-900 font-display font-bold text-xs">
-            ⚙️ {home.prototyping_highlight_badge}
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white p-8 sm:p-12 lg:p-14 shadow-2xl shadow-brand-950/20">
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-skyline-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-semibold uppercase tracking-wider">
+            Hardware Prototyping Studio
           </span>
-          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl">
+          <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-4xl leading-tight">
             {home.prototyping_highlight_title}
           </h2>
-          <p class="mt-2 text-slate-300 text-base">
+          <p class="mt-3 text-slate-300 text-base leading-relaxed">
             {home.prototyping_highlight_body}
           </p>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="relative mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
           {home.prototyping_capabilities.map((cap) => (
-            <div class="p-6 rounded-2xl bg-slate-800/90 border border-slate-700">
+            <div class="p-6 rounded-2xl bg-white/[0.06] backdrop-blur-sm border border-white/10 hover:bg-white/[0.1] transition-colors">
               {cap.spec_tag && (
-                <div class="text-xs font-mono text-amber-300 mb-1.5">{cap.spec_tag}</div>
+                <div class="text-[11px] font-mono text-sky-300 mb-2">{cap.spec_tag}</div>
               )}
               <h3 class="font-display font-bold text-lg text-white">{cap.title}</h3>
-              <p class="mt-1.5 text-sm text-slate-300">{cap.description}</p>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">{cap.description}</p>
             </div>
           ))}
         </div>
 
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="relative mt-10 flex flex-wrap items-center gap-4">
           <a
             href="/prototyping"
-            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold text-sm transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 font-semibold text-sm shadow-sm transition-colors"
           >
-            Explore Prototyping Services →
+            <span>Explore Prototyping Services</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
           </a>
           <a
             href="https://www.facebook.com/RoboticsLabMaadi"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-sm transition-colors"
           >
-            Follow @RoboticsLabMaadi on Facebook ↗
+            Follow @RoboticsLabMaadi
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Happy Parents & Clients Reviews -->
-  <section class="pb-20">
+  <!-- Clean Testimonials Section -->
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display font-bold text-xs">
-          ⭐ Loved by Maadi Families
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">
+          Community Reviews
         </span>
-        <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-slate-900">
-          What Parents & Makers Say
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Trusted by Maadi Families &amp; Builders
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {home.approved_testimonials.map((item) => (
-          <div class="p-6 rounded-3xl bg-white border-2 border-sky-200 shadow-sm flex flex-col justify-between space-y-4">
-            <div>
-              <div class="text-amber-400 text-lg mb-2">{'★'.repeat(item.rating || 5)}</div>
-              <p class="text-slate-700 font-semibold text-sm leading-relaxed">
+          <div class="p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-1 text-brand-500">
+                {Array.from({ length: item.rating || 5 }).map(() => (
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed">
                 “{item.quote}”
               </p>
             </div>
-            <div class="pt-3 border-t border-slate-100">
+            <div class="pt-4 border-t border-slate-200/80">
               <div class="font-display font-bold text-slate-900 text-sm">
                 {item.author_name}
               </div>
-              <div class="text-xs font-bold text-sky-600">{item.role}</div>
+              <div class="text-xs font-medium text-brand-600 mt-0.5">{item.role}</div>
             </div>
           </div>
         ))}
@@ -516,9 +682,9 @@ const whatsappBookUrl = buildWhatsAppLink(
         const target = btn.getAttribute('data-home-track') || 'all';
         trackBtns.forEach((b) => {
           const active = b.getAttribute('data-home-track') === target;
-          b.classList.toggle('bg-slate-900', active);
+          b.classList.toggle('bg-brand-600', active);
           b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-600', !active);
         });
         homeCards.forEach((card) => {
           const t = card.getAttribute('data-card-track');

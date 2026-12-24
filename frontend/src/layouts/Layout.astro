@@ -1,4 +1,5 @@
 ---
+import '../styles/global.css';
 import { buildWhatsAppLink, FALLBACK_CONTACT } from '../lib/api.js';
 
 export interface Props {
@@ -20,8 +21,8 @@ Astro.response.headers.set('Pragma', 'no-cache');
 Astro.response.headers.set('Expires', '0');
 
 const {
-  title = 'Robotics Lab Maadi | Fun Kids Robotics, Python Coding & Prototyping',
-  description = 'Maadi’s friendly hands-on academy for Kids & Teens! Explore 3 Robotics Levels, 3 Python Coding Levels, real student robot builds, and custom hardware prototyping.',
+  title = 'Robotics Lab Maadi | Kids Robotics, Python Coding & Hardware Prototyping',
+  description = 'Maadi’s modern STEM academy for Kids & Teens (Ages 7–18). Explore 3 Robotics Levels, 3 Python Coding Levels, real student builds, and custom hardware prototyping.',
   ogTitle,
   ogDescription,
   ogImage = '/images/gallery/hero-fun-robotics.jpg',
@@ -48,10 +49,11 @@ const defaultWhatsAppUrl = buildWhatsAppLink(
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/courses', label: 'Courses (6)' },
-  { href: '/gallery', label: 'Photo Gallery' },
-  { href: '/projects', label: 'Student Builds' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/projects', label: 'Builds' },
   { href: '/prototyping', label: 'Prototyping' },
+  { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -69,7 +71,7 @@ const navLinks = [
     <meta name="description" content={description} />
     <link rel="canonical" href={resolvedOgUrl} />
 
-    <!-- Dynamic OpenGraph Tags for WhatsApp & Facebook Previews -->
+    <!-- Dynamic OpenGraph Tags for WhatsApp & Social Previews -->
     <meta property="og:site_name" content="Robotics Lab Maadi" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={ogType} />
@@ -84,78 +86,81 @@ const navLinks = [
     <meta name="twitter:description" content={resolvedOgDescription} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <!-- Kid-Friendly Rounded Fonts: Fredoka + Nunito + JetBrains Mono -->
+    <!-- Modern Geometric Typography: Plus Jakarta Sans + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
 
-  <body class="bg-[#F8FBFF] text-slate-800 font-sans antialiased selection:bg-sky-200 selection:text-slate-900 min-h-screen flex flex-col">
-    <!-- Cheerful Top Announcement Bar -->
-    <div class="bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-500 text-white text-xs font-bold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 font-display text-[11px]">
-            MAADI, CAIRO
+  <body class="bg-white text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-900 min-h-screen flex flex-col">
+    <!-- Subtle Modern Announcement Strip -->
+    <div class="bg-brand-950 text-slate-200 text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 truncate">
+          <span class="inline-flex items-center gap-1.5 font-medium text-sky-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+            Maadi, Cairo
           </span>
-          <span>🤖 3 Robotics Courses + 🐍 3 Python Courses for Kids & Teens (Ages 7–18)!</span>
+          <span class="text-slate-600 hidden sm:inline">•</span>
+          <span class="hidden sm:inline text-slate-300">
+            3 Robotics Levels + 3 Python Levels (Ages 7–18) & Custom Hardware Prototyping
+          </span>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 shrink-0">
           <a
             href="https://www.facebook.com/RoboticsLabMaadi"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 hover:text-amber-200 underline decoration-white/50"
+            class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
           >
-            Facebook: @RoboticsLabMaadi ↗
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+            <span class="font-medium">RoboticsLabMaadi</span>
           </a>
           <a
             href={FALLBACK_CONTACT.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-1 hover:text-amber-200"
+            class="hidden md:inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
           >
-            Instagram ↗
+            <span>Instagram</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Sticky Kid-Friendly Navbar with Instant Search -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-        <!-- Friendly Robot Logo (Inspired by Facebook/Drive Blueprint Robot) -->
+    <!-- Frosted Glass Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+        <!-- Brand Identity -->
         <a href="/" class="flex items-center gap-3 group shrink-0">
-          <div class="w-12 h-12 rounded-2xl bg-sky-500 border-2 border-slate-900 shadow-[0_3px_0_#0f172a] flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
-            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
-              <rect x="10" y="16" width="44" height="34" rx="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
-              <rect x="15" y="25" width="13" height="9" rx="3.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-              <rect x="36" y="25" width="13" height="9" rx="3.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-              <path d="M28 29H36" stroke="#0284C7" stroke-width="2.5"/>
-              <circle cx="21.5" cy="29.5" r="2.2" fill="#0F172A"/>
-              <circle cx="42.5" cy="29.5" r="2.2" fill="#0F172A"/>
-              <path d="M25 41C28 45 36 45 39 41" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M32 6V16" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="32" cy="6" r="4" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-skyline-500 flex items-center justify-center shadow-md shadow-brand-600/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="8" width="16" height="12" rx="3" />
+              <path d="M12 4v4" />
+              <circle cx="9" cy="14" r="1.25" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="14" r="1.25" fill="currentColor" stroke="none" />
+              <path d="M9.5 17.5h5" />
             </svg>
           </div>
-          <div>
-            <div class="font-display font-bold text-xl text-slate-900 leading-none flex items-center gap-1.5">
+          <div class="leading-tight">
+            <div class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
               Robotics Lab
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200/80">
                 Maadi
               </span>
             </div>
-            <p class="text-xs font-bold text-sky-600 mt-0.5">
-              Fun With Robotics & Python!
+            <p class="text-[11px] font-medium text-slate-500">
+              STEM Academy & Hardware Lab
             </p>
           </div>
         </a>
 
-        <!-- Desktop Navigation Pills -->
+        <!-- Desktop Navigation Links -->
         <nav class="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
           {navLinks.map((item) => {
             const isActive =
@@ -166,10 +171,10 @@ const navLinks = [
               <a
                 href={item.href}
                 class:list={[
-                  'px-3.5 py-2 rounded-xl text-sm font-bold transition-all',
+                  'px-3 py-2 rounded-lg text-sm font-medium transition-all',
                   isActive
-                    ? 'bg-sky-500 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-sky-50 hover:text-sky-600',
+                    ? 'bg-brand-50 text-brand-700 font-semibold'
+                    : 'text-slate-600 hover:text-brand-700 hover:bg-slate-50',
                 ]}
               >
                 {item.label}
@@ -178,21 +183,21 @@ const navLinks = [
           })}
         </nav>
 
-        <!-- Quick Header Course Search + WhatsApp CTA -->
-        <div class="hidden md:flex items-center gap-2.5">
+        <!-- Search + Primary Blue Action -->
+        <div class="hidden md:flex items-center gap-3">
           <form action="/courses" method="get" class="relative">
             <input
               type="search"
               name="q"
-              placeholder="Search Robotics, Python, Age..."
+              placeholder="Search courses..."
               aria-label="Search courses"
-              class="w-52 lg:w-60 pl-9 pr-3 py-2 rounded-xl bg-sky-50/80 border-2 border-sky-200 focus:border-sky-500 focus:bg-white text-xs font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none transition-all"
+              class="w-44 lg:w-52 pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 focus:bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none transition-all"
             />
             <svg
-              class="w-4 h-4 text-sky-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.5"
+              stroke-width="2"
               viewBox="0 0 24 24"
             >
               <circle cx="11" cy="11" r="8" />
@@ -204,198 +209,225 @@ const navLinks = [
             href={defaultWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-semibold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a] active:translate-y-0.5 transition-all"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-skyline-600 hover:from-brand-700 hover:to-skyline-600 text-white font-semibold text-sm shadow-md shadow-brand-600/20 hover:shadow-lg hover:shadow-brand-600/30 transition-all"
           >
-            <span>💬 Book Class</span>
+            <span>Book a Class</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
           </a>
         </div>
 
-        <!-- Mobile Menu Toggle -->
+        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="xl:hidden p-2.5 rounded-xl bg-sky-50 border-2 border-sky-200 text-slate-800 hover:border-sky-500"
+          class="xl:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors"
           aria-label="Toggle Menu"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
 
-      <!-- Mobile Drawer with Search Bar -->
-      <div id="mobile-menu" class="hidden xl:hidden border-t-2 border-sky-100 bg-white px-4 pt-4 pb-6 space-y-3 shadow-xl">
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-4 shadow-xl">
         <form action="/courses" method="get" class="relative">
           <input
             type="search"
             name="q"
-            placeholder="🔍 Search courses (e.g. Python, Bluetooth Car, Age 9)..."
-            class="w-full pl-4 pr-10 py-3 rounded-xl bg-sky-50 border-2 border-sky-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-500"
+            placeholder="Search courses (Python, Bluetooth Car, Age 9)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-500"
           />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+          </svg>
         </form>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-1.5">
           {navLinks.map((item) => (
             <a
               href={item.href}
-              class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 hover:bg-sky-100 hover:text-sky-700"
+              class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
             >
               {item.label}
             </a>
           ))}
         </div>
-        <div class="pt-2 flex flex-col sm:flex-row gap-2">
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
           <a
             href={defaultWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-display font-bold text-center text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+            class="flex-1 py-3 rounded-xl bg-brand-600 text-white font-semibold text-center text-sm shadow-sm"
           >
-            💬 Book via WhatsApp
+            Book via WhatsApp
           </a>
           <a
             href="https://www.facebook.com/RoboticsLabMaadi"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 py-3 rounded-xl bg-blue-600 text-white font-display font-bold text-center text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a]"
+            class="flex-1 py-3 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 font-semibold text-center text-sm"
           >
-            👍 Visit Facebook Page
+            Facebook Page
           </a>
         </div>
       </div>
     </header>
 
-    <!-- Graph-Paper Notebook Background Inspired by Robotics Lab Maadi Brand -->
-    <main class="flex-1 bg-notebook-grid bg-[size:32px_32px]">
+    <!-- Main Page Content -->
+    <main class="flex-1">
       <slot />
     </main>
 
-    <!-- Floating Friendly WhatsApp Quick Button -->
+    <!-- Sleek Floating WhatsApp Pill -->
     <a
       href={defaultWhatsAppUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-sm border-2 border-slate-900 shadow-[0_4px_0_#0f172a] hover:-translate-y-0.5 transition-all"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-glow hover:-translate-y-0.5 transition-all"
       aria-label="Chat with Robotics Lab Maadi on WhatsApp"
     >
-      <span>💬 Ask Us on WhatsApp</span>
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300"></span>
+      </span>
+      <span>Chat on WhatsApp</span>
     </a>
 
-    <!-- Kid-Friendly Colorful Footer -->
-    <footer class="bg-slate-900 text-slate-300 border-t-4 border-sky-500">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div class="space-y-4">
-            <div class="font-display font-bold text-white text-2xl flex items-center gap-2">
-              🤖 Robotics Lab <span class="text-amber-400 text-base">Maadi</span>
-            </div>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Where kids & teens in Maadi learn real Arduino Robotics, Electronics, and Python Coding in fun 12-session levels—plus custom hardware prototyping!
+    <!-- Clean Architectural Blue & White Footer -->
+    <footer class="bg-brand-950 text-slate-300 border-t border-brand-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          <!-- Brand Column -->
+          <div class="lg:col-span-4 space-y-4">
+            <a href="/" class="inline-flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-skyline-500 flex items-center justify-center text-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="8" width="16" height="12" rx="3" />
+                  <path d="M12 4v4" />
+                  <circle cx="9" cy="14" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="15" cy="14" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <span class="font-display font-bold text-white text-lg">
+                Robotics Lab <span class="text-sky-400 font-semibold">Maadi</span>
+              </span>
+            </a>
+            <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+              Empowering kids and teens (Ages 7–18) in Maadi with hands-on Arduino Robotics and Python Coding courses, alongside our custom hardware prototyping lab.
             </p>
-            <div class="flex flex-wrap gap-2 pt-1">
+            <div class="flex items-center gap-3 pt-1">
               <a
                 href="https://www.facebook.com/RoboticsLabMaadi"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-brand-600 border border-white/10 text-xs font-medium text-white transition-colors"
               >
-                Facebook: @RoboticsLabMaadi
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+                Facebook
               </a>
               <a
                 href={FALLBACK_CONTACT.instagram_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold transition-colors"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-skyline-600 border border-white/10 text-xs font-medium text-white transition-colors"
               >
                 Instagram
               </a>
             </div>
           </div>
 
-          <div>
-            <h3 class="font-display font-bold text-amber-400 text-base mb-3">
-              🤖 Robotics Courses
+          <!-- Robotics Track -->
+          <div class="lg:col-span-3">
+            <h3 class="font-display font-semibold text-white text-sm tracking-wide mb-4">
+              Robotics Courses
             </h3>
-            <ul class="space-y-2 text-sm">
+            <ul class="space-y-2.5 text-sm text-slate-400">
               <li>
-                <a href="/courses/robotics-level-1-arduino-bluetooth-car" class="hover:text-sky-300">
-                  Level 1: Smart Home & Bluetooth Car
+                <a href="/courses/robotics-level-1-arduino-bluetooth-car" class="hover:text-sky-300 transition-colors">
+                  Level 1 — Bluetooth RC Car
                 </a>
               </li>
               <li>
-                <a href="/courses/robotics-level-2-sensors-smart-locks" class="hover:text-sky-300">
-                  Level 2: Ultrasonic Radar & Secret Lock
+                <a href="/courses/robotics-level-2-sensors-smart-locks" class="hover:text-sky-300 transition-colors">
+                  Level 2 — Ultrasonic & Smart Lock
                 </a>
               </li>
               <li>
-                <a href="/courses/robotics-level-3-iot-robotic-arm" class="hover:text-sky-300">
-                  Level 3: IoT Weather & Robotic Arm
+                <a href="/courses/robotics-level-3-iot-robotic-arm" class="hover:text-sky-300 transition-colors">
+                  Level 3 — IoT & Robotic Arm
                 </a>
               </li>
               <li>
-                <a href="/gallery" class="hover:text-amber-300 font-bold">
-                  📸 View Maadi Classroom Gallery →
+                <a href="/gallery" class="hover:text-sky-300 transition-colors">
+                  Classroom Photo Gallery
                 </a>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h3 class="font-display font-bold text-emerald-400 text-base mb-3">
-              🐍 Python Courses
+          <!-- Python & Prototyping -->
+          <div class="lg:col-span-3">
+            <h3 class="font-display font-semibold text-white text-sm tracking-wide mb-4">
+              Python & Prototyping
             </h3>
-            <ul class="space-y-2 text-sm">
+            <ul class="space-y-2.5 text-sm text-slate-400">
               <li>
-                <a href="/courses/python-level-1-kids-coding-foundations" class="hover:text-emerald-300">
-                  Python Level 1: Coding, Lists & Turtle Games
+                <a href="/courses/python-level-1-kids-coding-foundations" class="hover:text-sky-300 transition-colors">
+                  Python Level 1 — Foundations
                 </a>
               </li>
               <li>
-                <a href="/courses/python-level-2-game-dev-oop" class="hover:text-emerald-300">
-                  Python Level 2: 2D Games (Pygame) & Apps
+                <a href="/courses/python-level-2-game-dev-oop" class="hover:text-sky-300 transition-colors">
+                  Python Level 2 — 2D Games & OOP
                 </a>
               </li>
               <li>
-                <a href="/courses/python-level-3-ai-vision-robotics" class="hover:text-emerald-300">
-                  Python Level 3: AI Vision & Robot Control
+                <a href="/courses/python-level-3-ai-vision-robotics" class="hover:text-sky-300 transition-colors">
+                  Python Level 3 — AI & Vision
                 </a>
               </li>
               <li>
-                <a href="/prototyping" class="hover:text-sky-300">
-                  ⚙️ Custom Hardware Prototyping
+                <a href="/prototyping" class="hover:text-sky-300 transition-colors">
+                  Hardware Prototyping Lab
                 </a>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h3 class="font-display font-bold text-sky-400 text-base mb-3">
-              📍 Visit Us in Maadi
+          <!-- Maadi Branch -->
+          <div class="lg:col-span-2">
+            <h3 class="font-display font-semibold text-white text-sm tracking-wide mb-4">
+              Maadi Lab
             </h3>
-            <ul class="space-y-2 text-sm">
-              <li class="text-white font-bold">{FALLBACK_CONTACT.branch_name}</li>
-              <li>{FALLBACK_CONTACT.address}</li>
-              <li class="text-xs text-slate-400">{FALLBACK_CONTACT.working_hours}</li>
-              <li class="pt-2">
-                <a
-                  href={defaultWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold"
-                >
-                  💬 Message Maadi Team on WhatsApp →
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="text-slate-200 font-medium">{FALLBACK_CONTACT.address}</li>
+              <li>
+                <a href="/about" class="hover:text-sky-300 transition-colors">About Us</a>
+              </li>
+              <li>
+                <a href="/faq" class="hover:text-sky-300 transition-colors">FAQ</a>
+              </li>
+              <li>
+                <a href="/contact" class="text-sky-400 hover:text-sky-300 font-medium transition-colors">
+                  Contact & Booking →
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
-          <p>© {new Date().getFullYear()} Robotics Lab Maadi. Made with ❤️ for Young Engineers.</p>
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>© {new Date().getFullYear()} Robotics Lab Maadi. All rights reserved.</p>
           <a
             href="https://www.facebook.com/RoboticsLabMaadi"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-white"
+            class="hover:text-slate-300 transition-colors"
           >
             facebook.com/RoboticsLabMaadi
           </a>

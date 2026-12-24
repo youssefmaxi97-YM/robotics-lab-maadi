@@ -8,94 +8,100 @@ import {
 
 const contact = await getContactPage();
 const whatsappUrl = buildWhatsAppLink(
-  "Hello Robotics Lab Maadi! We loved seeing your classroom photos and want to book a spot for our child!",
+  "Hello Robotics Lab Maadi! We loved seeing your lab gallery and would like to book a spot.",
   contact.whatsapp_number
 );
 
 const categories = [
-  { id: 'all', label: '✨ All Photos (12)' },
-  { id: 'kids', label: '👦 Kids in Action' },
-  { id: 'robots', label: '🚗 Robot Cars & Motors' },
-  { id: 'circuits', label: '💡 Circuits, LCDs & Code' },
+  { id: 'all', label: 'All Photos (12)' },
+  { id: 'kids', label: 'Classroom & Students' },
+  { id: 'robots', label: 'Robot Cars & Motors' },
+  { id: 'circuits', label: 'Circuits & Coding' },
 ];
 ---
 
 <Layout
-  title="Maadi Classroom Photo Gallery | Robotics Lab Maadi"
-  description="Browse real photos of kids & teens building Bluetooth RC robot cars, wiring ultrasonic sensors and LCDs, and writing Arduino & Python code at Robotics Lab Maadi!"
-  ogTitle="Robotics Lab Maadi — Real Classroom & Student Robot Gallery"
+  title="Photo Gallery — Inside Our Lab | Robotics Lab Maadi"
+  description="Browse authentic photos of students building Bluetooth RC robot cars, wiring ultrasonic sensors and LCDs, and coding at Robotics Lab Maadi."
+  ogTitle="Robotics Lab Maadi — Lab & Student Builds Photo Gallery"
   ogImage="/images/gallery/bluetooth-cars-team.jpg"
   ogUrl={Astro.url.href}
 >
-  <section class="py-12 lg:py-16">
+  <section class="bg-hero-mesh border-b border-slate-200/70 py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header & Filter Controls -->
-      <div class="rounded-3xl bg-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] p-6 sm:p-10 mb-10">
-        <span class="px-3.5 py-1 rounded-full bg-orange-100 text-orange-800 font-display font-bold text-xs">
-          📸 Real Moments at Robotics Lab Maadi
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">
+          Maadi Lab Moments
         </span>
-        <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-slate-900">
-          Our Young Engineers & Robot Builds Gallery!
+        <h1 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl text-slate-900">
+          Classroom &amp; Builds Gallery
         </h1>
-        <p class="mt-2 text-slate-600 font-semibold max-w-2xl">
-          Click any photo to zoom in! Every robot car, ultrasonic circuit, and line of code here was built hands-on by students in our Maadi lab.
+        <p class="mt-3 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Click any photo to inspect full size. Every robot car, ultrasonic sensor circuit, and line of code was built hands-on by our students in Maadi.
         </p>
-
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-2">
-            {categories.map((cat, idx) => (
-              <button
-                type="button"
-                data-gal-cat={cat.id}
-                class:list={[
-                  'gal-filter-btn px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 transition-all',
-                  idx === 0
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-sky-50 text-slate-800 border-sky-200 hover:border-sky-500',
-                ]}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          <a
-            href="https://www.facebook.com/RoboticsLabMaadi"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-xs sm:text-sm"
-          >
-            👍 More Videos & Photos on Facebook ↗
-          </a>
-        </div>
       </div>
 
-      <!-- Gallery Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {GALLERY_PHOTOS.map((photo) => (
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="inline-flex flex-wrap p-1 rounded-xl bg-white border border-slate-200 shadow-sm gap-1">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-gal-cat={cat.id}
+              class:list={[
+                'gal-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all',
+                idx === 0
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-brand-700',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <a
+          href="https://www.facebook.com/RoboticsLabMaadi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <span>More Videos on Facebook</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {GALLERY_PHOTOS.map((photo, index) => (
           <figure
+            data-photo-index={index}
             data-photo-cat={photo.category}
             data-photo-url={photo.url}
             data-photo-title={photo.title}
             data-photo-desc={photo.description}
-            class="gal-item cursor-pointer rounded-3xl bg-white border-2 border-slate-900 shadow-[0_5px_0_#0f172a] overflow-hidden flex flex-col hover:-translate-y-1 transition-all group"
+            class="gal-item group cursor-pointer rounded-2xl bg-white border border-slate-200/90 shadow-soft hover:shadow-card-hover hover:border-brand-300 hover:-translate-y-1 overflow-hidden flex flex-col transition-all duration-300"
           >
-            <div class="relative h-64 overflow-hidden bg-sky-100">
+            <div class="relative aspect-[4/3] overflow-hidden bg-brand-50">
               <img
                 src={photo.url}
                 alt={photo.title}
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-300 text-slate-900 font-display font-bold text-xs shadow">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-brand-700 text-[11px] font-semibold shadow-sm">
                 {photo.tag}
               </span>
             </div>
-            <figcaption class="p-5 space-y-1">
-              <h2 class="font-display font-bold text-lg text-slate-900">
+            <figcaption class="p-5 space-y-1.5">
+              <h2 class="font-display font-bold text-base text-slate-900 group-hover:text-brand-700 transition-colors">
                 {photo.title}
               </h2>
-              <p class="text-xs text-slate-600 font-semibold leading-relaxed">
+              <p class="text-xs text-slate-500 leading-relaxed">
                 {photo.description}
               </p>
             </figcaption>
@@ -103,69 +109,106 @@ const categories = [
         ))}
       </div>
 
-      <!-- Friendly Callout -->
-      <div class="mt-14 rounded-3xl bg-emerald-500 text-white border-2 border-slate-900 shadow-[0_6px_0_#0f172a] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <!-- Modern Blue CTA Banner -->
+      <div class="mt-16 rounded-3xl bg-gradient-to-r from-brand-600 to-skyline-600 text-white p-8 sm:p-10 shadow-glow flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl">
-            Ready to See Your Child Building Their First Robot? 🤖
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">
+            Ready to build your first robot in Maadi?
           </h2>
-          <p class="mt-1 text-emerald-50 font-semibold text-sm">
-            Join our next Robotics Level 1 or Python Level 1 group in Maadi!
+          <p class="mt-1.5 text-brand-100 text-sm">
+            Join our upcoming Robotics Level 1 or Python Level 1 cohort.
           </p>
         </div>
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="px-6 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-display font-bold text-sm border-2 border-slate-900 shadow-[0_3px_0_#0f172a] shrink-0"
+          class="px-6 py-3.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 font-semibold text-sm shadow-sm transition-colors shrink-0"
         >
-          💬 Reserve a Spot on WhatsApp →
+          Reserve a Spot via WhatsApp →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Lightbox Modal -->
+  <!-- Modern Lightbox Modal with Prev/Next & Keyboard Support -->
   <div
     id="gallery-lightbox"
-    class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-sm p-4 items-center justify-center"
+    class="fixed inset-0 z-50 hidden bg-brand-950/90 backdrop-blur-md p-4 items-center justify-center"
   >
-    <div class="max-w-4xl w-full bg-white rounded-3xl border-2 border-slate-900 overflow-hidden shadow-2xl">
+    <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20">
       <div class="relative bg-slate-950 flex items-center justify-center max-h-[75vh]">
         <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
         <button
+          id="lightbox-prev"
+          type="button"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center shadow-lg transition-colors"
+          aria-label="Previous photo"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <button
+          id="lightbox-next"
+          type="button"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center shadow-lg transition-colors"
+          aria-label="Next photo"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+        <button
           id="lightbox-close"
           type="button"
-          class="absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-display font-bold text-sm shadow"
+          class="absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-900 font-semibold text-xs shadow-lg"
         >
-          ✕ Close
+          Close ✕
         </button>
       </div>
-      <div class="p-5">
-        <h3 id="lightbox-title" class="font-display font-bold text-xl text-slate-900"></h3>
-        <p id="lightbox-desc" class="text-sm text-slate-600 font-semibold mt-1"></p>
+      <div class="p-6">
+        <h3 id="lightbox-title" class="font-display font-bold text-lg text-slate-900"></h3>
+        <p id="lightbox-desc" class="text-sm text-slate-600 mt-1"></p>
       </div>
     </div>
   </div>
 
   <script is:inline>
     const galBtns = document.querySelectorAll('.gal-filter-btn');
-    const galItems = document.querySelectorAll('.gal-item');
+    const galItems = Array.from(document.querySelectorAll('.gal-item'));
     const modal = document.getElementById('gallery-lightbox');
     const modalImg = document.getElementById('lightbox-img');
     const modalTitle = document.getElementById('lightbox-title');
     const modalDesc = document.getElementById('lightbox-desc');
     const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+
+    let currentIdx = 0;
+
+    function openAt(idx) {
+      const visible = galItems.filter((i) => i.style.display !== 'none');
+      if (!visible.length || !modal || !modalImg) return;
+      currentIdx = (idx + visible.length) % visible.length;
+      const item = visible[currentIdx];
+      modalImg.src = item.getAttribute('data-photo-url') || '';
+      modalImg.alt = item.getAttribute('data-photo-title') || '';
+      if (modalTitle) modalTitle.textContent = item.getAttribute('data-photo-title') || '';
+      if (modalDesc) modalDesc.textContent = item.getAttribute('data-photo-desc') || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
     galBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-gal-cat') || 'all';
         galBtns.forEach((b) => {
           const active = b.getAttribute('data-gal-cat') === cat;
-          b.classList.toggle('bg-slate-900', active);
+          b.classList.toggle('bg-brand-600', active);
           b.classList.toggle('text-white', active);
-          b.classList.toggle('border-slate-900', active);
-          b.classList.toggle('bg-sky-50', !active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-slate-600', !active);
         });
         galItems.forEach((item) => {
           const itemCat = item.getAttribute('data-photo-cat');
@@ -176,13 +219,9 @@ const categories = [
 
     galItems.forEach((item) => {
       item.addEventListener('click', () => {
-        if (!modal || !modalImg) return;
-        modalImg.src = item.getAttribute('data-photo-url') || '';
-        modalImg.alt = item.getAttribute('data-photo-title') || '';
-        if (modalTitle) modalTitle.textContent = item.getAttribute('data-photo-title') || '';
-        if (modalDesc) modalDesc.textContent = item.getAttribute('data-photo-desc') || '';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        const visible = galItems.filter((i) => i.style.display !== 'none');
+        const idx = visible.indexOf(item);
+        openAt(idx >= 0 ? idx : 0);
       });
     });
 
@@ -191,9 +230,17 @@ const categories = [
       modal?.classList.remove('flex');
     }
 
+    prevBtn?.addEventListener('click', () => openAt(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => openAt(currentIdx + 1));
     closeBtn?.addEventListener('click', closeLightbox);
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (modal?.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openAt(currentIdx - 1);
+      if (e.key === 'ArrowRight') openAt(currentIdx + 1);
     });
   </script>
 </Layout>
